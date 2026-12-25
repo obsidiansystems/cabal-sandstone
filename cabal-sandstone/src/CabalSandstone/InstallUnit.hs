@@ -42,7 +42,7 @@ import Distribution.Simple.Utils (tryFindPackageDesc)
 import Distribution.Types.BuildType (BuildType (Simple))
 import Distribution.Types.LocalBuildInfo (hostPlatform)
 import Distribution.Verbosity (defaultVerbosityHandles)
-import Distribution.Simple.BuildPaths (exeExtension)
+import Distribution.Simple.BuildPaths qualified as BuildPaths
 import Distribution.Simple.Compiler (PackageDBX (GlobalPackageDB, SpecificPackageDB))
 import Distribution.Simple.Configure (getPersistBuildConfig, replacePackageDatabases, tryGetPersistBuildConfig, writePersistBuildConfig)
 import Distribution.Utils.Path (makeSymbolicPath, relativeSymbolicPath)
@@ -363,7 +363,7 @@ takeConfiguredUnit buildDirectory configurationDirectory packageDatabase = do
 copyTestAndBenchmarkExecutables :: FilePath -> IO ()
 copyTestAndBenchmarkExecutables outputPath = do
   configured <- tryGetPersistBuildConfig Nothing (makeSymbolicPath "dist")
-  let extension = either (const "") (exeExtension . hostPlatform) configured
+  let extension = either (const "") (BuildPaths.exeExtension . hostPlatform) configured
   packageFile <- tryFindPackageDesc builderVerbosity Nothing
   package <- readGenericPackageDescription builderVerbosity Nothing (relativeSymbolicPath packageFile)
   let packageDescription = flattenPackageDescription package

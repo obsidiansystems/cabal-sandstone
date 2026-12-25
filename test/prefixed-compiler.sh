@@ -24,5 +24,6 @@ export CABAL_SANDSTONE_GHC="$ghc_derivation^out"
 
 (cd "$scratch/project" && "$cabal" build all) > "$scratch/build.log" 2>&1 || { cat "$scratch/build.log"; exit 1; }
 expect_compiled "$scratch/build.log" "Main "
-expect_output "$(readlink -f "$scratch/project/dist-newstyle/build-backend/result/words-0.1-inplace-words/bin/words")" '["one","two","three"]'
+built_words=$(readlink -f "$scratch/project/dist-newstyle/build-backend/result/words-0.1-inplace-words/bin/words")
+expect_output "$("$built_words")" '["one","two","three"]'
 echo "ok: target-prefixed compiler wrappers built and linked the package"
